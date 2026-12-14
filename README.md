@@ -54,10 +54,10 @@ The game checks for updates itself (menu > CHECK FOR UPDATES), using `latest.jso
   - If a friend doesn't connect within a few seconds, they read you their REPLY CODE and you type it into LET A FRIEND IN.
   - Very strict or carrier-grade NAT on both sides can still block a direct connection. In that case, forward UDP 47127 to the host's PC.
 - **TEAMS**: pick your club and the opponent, choose club colours or the all-YELLOW KIT, and set your player's name and look.
-- **SETTINGS**: match length defaults to **UNLIMITED**: the clock counts up until you press END MATCH (Esc). You can also pick 4, 8, 12 or 90 minutes. There are graphics and audio settings and a controls list.
+- **SETTINGS**: match length defaults to **UNLIMITED**: the clock counts up until you press END MATCH (E). You can also pick 4, 8, 12 or 90 minutes. There are graphics and audio settings and a controls list.
 
 ## Controls
-WASD / arrows move · SPACE pass · F shoot · R tackle · SHIFT sprint · ESC pause / END MATCH · F9 record · F10 save last 30 s
+WASD / arrows move · SPACE pass · F shoot · R tackle · SHIFT sprint · E pause / END MATCH · F9 record · F10 save last 30 s
 
 ## Build
 Linux + Wine: `./build.sh` runs PyInstaller (onedir + onefile) and Inno Setup, then zips the folder.

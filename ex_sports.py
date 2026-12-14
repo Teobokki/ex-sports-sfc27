@@ -5,7 +5,7 @@ import os, sys, json, time, math, random, threading, tempfile, urllib.request, s
 APP_NAME = "EX SPORTS SFC 27"
 APP_TITLE = "EX SPORTS\u2122 SFC 27"
 EDITION = "STANDARD EDITION"
-APP_VERSION = "1.0.0.5"
+APP_VERSION = "1.0.0.6"
 REPO = "Teobokki/ex-sports-sfc27"
 UPDATE_URL = "https://raw.githubusercontent.com/%s/main/latest.json" % REPO
 RELEASES_URL = "https://github.com/%s/releases/latest" % REPO
@@ -277,6 +277,7 @@ class App(ShowBase):
             self.accept(k + "-up", self.held.discard, [k if "shift" not in k else "shift"])
         for k in ("space", "f", "r"): self.accept(k, self.key, [k])
         self.accept("escape", self.on_escape); self.accept("enter", self.on_enter)
+        self.accept("e", self.on_pause_key)   # E opens / closes the match menu (pause); Esc is reserved for the store overlay
         self.accept("window-event", self._on_window_event)
         if self.settings.get("fullscreen"): self.apply_fullscreen()
         self.task_mgr.add(self._frame, "frame", sort=50)
@@ -402,15 +403,18 @@ class App(ShowBase):
         if self.intro is not None: self.skip_intro(); return
         if self.dialog is not None: self._close_dialog(); return
         if self.screen and self.screen.startswith("arena") and g.match is None: self.arena.back(); return
-        if g.match is not None:
-            if self.pause_ui is not None: self.hide_pause()
-            else: self.show_pause()
-            return
+        if g.match is not None: return      # Esc no longer pauses; use E
         if g.online.ui is not None:
             if g.online.view != "main": g.online.goto("main")
             else: g.online.back()
             return
         if self.screen in ("teams", "settings", "recordings"): self.save(); self.show_menu()
+
+    def on_pause_key(self):
+        g = self.game
+        if self.intro is not None or self.dialog is not None or g.match is None: return
+        if self.pause_ui is not None: self.hide_pause()
+        else: self.show_pause()
 
     # ------------------------------------------------------------ screens
     def clear_screen(self):
@@ -599,7 +603,7 @@ class App(ShowBase):
         for k, mn in enumerate(DURATIONS):
             U.button(o, "UNLIMITED" if not mn else "%d MIN" % mn, (-0.38 + k * 0.29, 0.535), lambda mn=mn: (st.__setitem__("duration", mn), self.show_settings()),
                      w=0.13, h=0.035, scale=0.028, edge=U.PINK if st["duration"] == mn else (0.4, 0.4, 0.45, 1))
-        U.text(o, "Unlimited: the clock counts up and the match goes on until you press END MATCH (Esc).", (0, 0.45), 0.025,
+        U.text(o, "Unlimited: the clock counts up and the match goes on until you press END MATCH (E).", (0, 0.45), 0.025,
                fg=(0.85, 0.88, 0.95, 1), font=U.FONT_PLAIN)
         U.text(o, "GRAPHICS", (-1.05, 0.33), 0.034, align=TextNode.A_left, font=U.FONT_PLAIN)
         U.button(o, "FULLSCREEN: %s" % ("ON" if st.get("fullscreen") else "OFF"), (-0.25, 0.345),
@@ -616,7 +620,7 @@ class App(ShowBase):
             for j, d in enumerate((-0.1, 0.1)):
                 U.button(o, "-" if d < 0 else "+", (0.3 + j * 0.1, yy), lambda key=key, d=d: self._vol(key, d), w=0.035, h=0.03, scale=0.035)
         U.text(o, "CONTROLS", (-1.05, -0.17), 0.034, align=TextNode.A_left, font=U.FONT_PLAIN)
-        U.text(o, "WASD / ARROWS move     SPACE pass     F shoot     R tackle     SHIFT sprint     ESC pause / END MATCH",
+        U.text(o, "WASD / ARROWS move     SPACE pass     F shoot     R tackle     SHIFT sprint     E pause / END MATCH",
                (0, -0.25), 0.027, fg=(0.9, 0.92, 1, 1), font=U.FONT_PLAIN)
         U.text(o, "EX SPORTS RECORDER:   F9 start / stop recording     F10 save the last 30 seconds     clips go to Downloads",
                (0, -0.31), 0.025, fg=(1, 0.6, 0.6, 1), font=U.FONT_PLAIN)
@@ -667,7 +671,7 @@ class App(ShowBase):
         U.button(o, "STOP RECORDING" if r.recording is not None else "START RECORDING", (0, 0.13),
                  lambda: (self.hide_pause(), r.toggle()), w=0.34, h=0.046, scale=0.036, hint="F9", edge=(0.9, 0.15, 0.15, 1))
         U.button(o, "SAVE MOMENT (LAST 30 S)", (0, 0.01), lambda: (self.hide_pause(), r.save_moment()), w=0.34, h=0.046, scale=0.034, hint="F10")
-        U.button(o, "BACK", (0, -0.13), lambda: (self.hide_pause(), self.show_pause()), w=0.34, h=0.046, scale=0.036, hint="Esc")
+        U.button(o, "BACK", (0, -0.13), lambda: (self.hide_pause(), self.show_pause()), w=0.34, h=0.046, scale=0.036)
         U.text(o, "Clips: MP4 (H.264 + AAC), ready to upload to YouTube yourself. Nothing is uploaded automatically.", (0, -0.3), 0.024,
                fg=(0.85, 0.88, 0.95, 1), font=U.FONT_PLAIN, wrap=40)
 

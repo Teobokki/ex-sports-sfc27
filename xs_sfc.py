@@ -826,7 +826,7 @@ class Match:
         U.button(bot, "TACKLE", (0.14, 0.1), lambda: self.act("tackle"), hint="R", edge=(1.0, 0.3, 0.3, 1), **sm)
         U.button(bot, "SPRINT", (0.42, 0.1), None, hint="Shift", edge=(0.4, 1.0, 0.5, 1),
                  press=lambda: setattr(self, "sprint_btn", True), release=lambda: setattr(self, "sprint_btn", False), **sm)
-        U.button(bot, "LEAVE MATCH" if self.mode == "view" else "END MATCH", (0, 0.22), self.end_match, hint="Esc menu", w=0.16, h=0.035, scale=0.026, edge=(1.0, 0.75, 0.3, 1))
+        U.button(bot, "LEAVE MATCH" if self.mode == "view" else "END MATCH", (0, 0.22), self.end_match, hint="E menu", w=0.16, h=0.035, scale=0.026, edge=(1.0, 0.75, 0.3, 1))
         self.help = U.text(bot, "WASD move   SPACE pass   F shoot   R tackle   SHIFT sprint", (0, 0.29), 0.028, fg=(1, 1, 1, 0.85), font=U.FONT_PLAIN, shadow=(0, 0, 0, 1))
         self.stam = U.bar(bot, (-0.2, 0.035), 0.4, 0.008, 1.0, col=(0.4, 1.0, 0.5, 1))
 
