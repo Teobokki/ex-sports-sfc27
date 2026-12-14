@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0.5",
-  "release_url": "https://github.com/Teobokki/ex-sports-sfc27/releases/tag/v1.0.0.5",
-  "url": "https://github.com/Teobokki/ex-sports-sfc27/releases/download/v1.0.0.5/EX-SPORTS-SFC27-Setup-1.0.0.5.exe",
-  "installer_url": "https://github.com/Teobokki/ex-sports-sfc27/releases/download/v1.0.0.5/EX-SPORTS-SFC27-Setup-1.0.0.5.exe",
-  "full_url": "https://github.com/Teobokki/ex-sports-sfc27/releases/download/v1.0.0.5/EX-SPORTS-SFC27-1.0.0.5-Windows-x64.zip",
-  "portable_url": "https://github.com/Teobokki/ex-sports-sfc27/releases/download/v1.0.0.5/EX-SPORTS-SFC27-Portable.exe",
-  "notes": "Mixed squads in SFC 27 ARENA: every team (your starter squad, bench, reserves, pack cards and AI opponents) now mixes men and women, roughly half and half, with each player's gender fixed by their player id. Women have their own faces (varied skin tones, face shapes and hairstyles such as ponytails, buns, braids, bobs, short cuts and curls), female first names and a women's player model in ARENA matches. Existing saves keep all stats and positions. KICK OFF is unchanged. Per-user, no admin."
+  "version": "1.0.0.6",
+  "release_url": "https://github.com/Teobokki/ex-sports-sfc27/releases/tag/v1.0.0.6",
+  "url": "https://github.com/Teobokki/ex-sports-sfc27/releases/download/v1.0.0.6/EX-SPORTS-SFC27-Setup-1.0.0.6.exe",
+  "installer_url": "https://github.com/Teobokki/ex-sports-sfc27/releases/download/v1.0.0.6/EX-SPORTS-SFC27-Setup-1.0.0.6.exe",
+  "portable_url": "https://github.com/Teobokki/ex-sports-sfc27/releases/download/v1.0.0.6/EX-SPORTS-SFC27-Portable.exe",
+  "notes": "E now opens the pause menu (press E again to resume). Esc no longer pauses: it is reserved for the HYPERION DIGITAL EX in-game overlay and still closes menus, phone and other windows. No other key used E, so nothing moved. The match menu (RESUME / END MATCH / RECORDER / QUIT) is now E; the Unlimited-match hint and controls screen say E. Controls and on-screen hints updated.",
+  "released": "2026-12-14"
 }
